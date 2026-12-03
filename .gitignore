@@ -1,0 +1,27 @@
+# Data and outputs: never commit
+data/
+outputs/
+*.h5ad
+*.h5
+*.csv.gz
+*.parquet
+*.npy
+*.npz
+*.pkl
+*.zip
+*.tif
+*.tiff
+*.mat
+
+# Secrets
+.env
+.synapseConfig
+
+# Python / editor / OS
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
