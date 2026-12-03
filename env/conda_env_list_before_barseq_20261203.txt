@@ -1,0 +1,16 @@
+
+# conda environments:
+#
+# * -> active
+# + -> frozen
+base                 *   /home/qlyu/miniforge3
+archetype                /home/qlyu/miniforge3/envs/archetype
+chrombpnet               /home/qlyu/miniforge3/envs/chrombpnet
+chrombpnet_mt            /home/qlyu/miniforge3/envs/chrombpnet_mt
+epics                    /home/qlyu/miniforge3/envs/epics
+img                      /home/qlyu/miniforge3/envs/img
+macs3                    /home/qlyu/miniforge3/envs/macs3
+pubdata                  /home/qlyu/miniforge3/envs/pubdata
+scenicplus2              /home/qlyu/miniforge3/envs/scenicplus2
+v1-multiome-continua     /home/qlyu/miniforge3/envs/v1-multiome-continua
+

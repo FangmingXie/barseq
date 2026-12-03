@@ -1,11 +1,10 @@
-"""Locate data outside the repo via the BARSEQ_DATA environment variable."""
-import os
+"""Repo-relative data paths. All data lives under <repo>/local_data (gitignored)."""
 from pathlib import Path
 
-
-def data_dir() -> Path:
-    """Return the data directory set by $BARSEQ_DATA."""
-    path = os.environ.get("BARSEQ_DATA")
-    if not path:
-        raise RuntimeError("Set BARSEQ_DATA to the directory holding BARseq data.")
-    return Path(path).expanduser()
+REPO_DIR = Path(__file__).resolve().parents[2]
+LOCAL_DATA_DIR = REPO_DIR / "local_data"
+RAW_DIR = LOCAL_DATA_DIR / "raw"
+RES_DIR = LOCAL_DATA_DIR / "res"
+FIG_DIR = LOCAL_DATA_DIR / "fig"
+MAJEED26_DIR = RAW_DIR / "majeed2026_barseq2"
+MAJEED26_DATA_DIR = MAJEED26_DIR / "extracted" / "data"  # unzipped scripts.zip -> data/

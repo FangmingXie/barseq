@@ -6,9 +6,11 @@ dependencies:
   - numpy
   - pandas
   - scipy
+  - h5py
   - matplotlib
   - jupyterlab
   - pip
   - pip:
       - synapseclient
+      - mat-io
       - -e .

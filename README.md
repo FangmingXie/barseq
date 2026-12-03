@@ -13,18 +13,16 @@ conda activate barseq
 
 ## Data
 
-Data is never committed. Download the processed dataset from Synapse ([syn77214049](https://www.synapse.org/Synapse:syn77214049); needs a free Synapse account and token):
+Data is never committed. Everything lives under `local_data/` (gitignored); code finds it via `src/barseq/paths.py`.
+
+The processed dataset is on Synapse ([syn77214049](https://www.synapse.org/Synapse:syn77214049); needs a free Synapse account and a personal access token). It is a single 11.4 GB `scripts.zip`, the authors' MATLAB reproducibility package (code + data):
 
 ```bash
-synapse login
-synapse get -r syn77214049 --downloadLocation /path/to/data/majeed2026_barseq2
+synapse -p <TOKEN> get -r syn77214049 --downloadLocation local_data/raw/majeed2026_barseq2
+unzip -q local_data/raw/majeed2026_barseq2/scripts.zip -d local_data/raw/majeed2026_barseq2/extracted
 ```
 
-Then point the code at it:
-
-```bash
-export BARSEQ_DATA=/path/to/data
-```
+The `.mat` files (v5 and v7.3, including MATLAB `string`/`table` objects) are read with `mat-io` via `barseq.io.load_var`.
 
 ## Layout
 
@@ -33,6 +31,8 @@ export BARSEQ_DATA=/path/to/data
 | `src/barseq/` | Reusable code (installed in editable mode by the conda env) |
 | `scripts/` | Runnable analyses |
 | `notebooks/` | Exploration |
+| `plan/`, `report/` | Plans and results write-ups |
+| `local_data/` | Data and outputs (gitignored) |
 
 ## Related
 
