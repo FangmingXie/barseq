@@ -1,6 +1,6 @@
 # Majeed et al. 2026 axonal BARseq2: data tables (Synapse syn77214049)
 
-Location: `local_data/raw/majeed2026_barseq2/extracted/data/`. Each data folder stores one variable per `.mat` file (variable name `val`); row *i* of every file in a folder is the same entity. Read with `barseq.io.load_var`. "Likely" marks fields inferred from their values rather than documented. See also `report/00_dataset_exploration.md`.
+Original location: `local_data/raw/majeed2026_barseq2/extracted/data/` (**deleted after export**; analysis-ready files are in `local_data/res/02_export_core/`, see `report/02_export_core.md`). Each data folder stores one variable per `.mat` file (variable name `val`); row *i* of every file in a folder is the same entity. Read with `barseq.io.load_var`. "Likely" marks fields inferred from their values rather than documented. See also `report/00_dataset_exploration.md`.
 
 ## Why the cell counts shrink: 6.87 M → ~10 k → 1,512 → 1,448
 
@@ -154,6 +154,34 @@ The most useful file. It has two structs.
 | `ref_local/` | Allen visual-cortex retinotopy maps per specimen, cortical view lookups, comparison datasets (axonal BARseq A1, MAPseq A1, Synapse-seq V1), Sorensen soma depths |
 | `xck_abc_mapping/` | R `SingleCellExperiment` objects (`.rds`) for mapping onto the Allen ABC atlas, plus two Harmony prediction tables (`.csv.gz`). A possible way to label the 494 `NA` cohort neurons |
 | `xct_abc_merfish_638850/` | One ABC MERFISH section: cell metadata, CCF coordinates, region acronyms. Used as a layer-distribution reference |
+
+## What downstream analysis needs vs. what is redundant
+
+The per-neuron rolony tables in `pn.rolonies` (columns `ccf_ap, ccf_dv, ccf_lr, sl_x, sl_y, sl_z, slice, parent, name, is_nonvisp`; 47,810 rolonies for the 1,512 neurons) already hold every matched axonal rolony. Re-binning projections therefore doesn't need the 23 M-row rolony table.
+
+**Keep:**
+
+| Priority | Files | Why |
+|---|---|---|
+| Core | `proj_neurons_cohort.mat` | Self-contained: expression, labels, soma position, projection matrices, per-neuron rolony tables, QC flags |
+| Context | About 15 of the 47 files in `cc_cells_all_canon/`: `uid`, `brain_name`, `slice`, `CCF`, `CCFano`, `CCF_streamlines`, `soma_depth`, `expmat`, `genes`, `subclass_idx`/`clust_idx` + `_names`, `tx_hq`, `is_barcoded`, `verified_isbc`, `in_cohort` | The background population (6.87 M cells) as a transcriptomic and spatial reference |
+| Lookup | `ref/ccf_files/structure_tree_safe_2017.csv`, `annotation_25_2017.nrrd`, flatmap files | Region hierarchy and plotting |
+| Optional | `xco04_pseudotime/`, `xck_abc_mapping/*harmony_predictions.csv.gz` | Authors' IT pseudotime; ABC-atlas label predictions (could label the 494 `NA` neurons) |
+
+**Redundant, or internal processing only:**
+
+| Files | Why |
+|---|---|
+| `cc_rolonies_all_canon/` (section 3), `conn_dedup.mat` (section 4) | Soma-to-axon matching and its QC stages. Needed only to redo matching or to widen the cohort beyond 1,512 |
+| `cc_bc_combined_canon/` (section 2, 23 GB) | Sequencing-level data (`seq`, `int`, `qual`, `sig`, `bcid`, `fov`, `pos`). Possible use: a brain-wide rolony-density baseline |
+| `soma_bc*`, `dom_bc*`, `all_bc*` | Used only for matching |
+| `pos`, `pos40x`, `fov`, `fov_names`, `batch_num`, `src_row`, `id` | Image-processing bookkeeping |
+| `CCFname`, `CCFparentname` | Can be derived from `CCFano` + the structure tree |
+| `angle`, `depth` | Empty placeholders |
+| `*_joint` labels | Reference taxonomy; we use the inferred one |
+| `retinotopy_registration/`, `isi_degree_calibration.mat`, `frozen/`, `ref/sorensen_files`, most of `ref_local/`, `xct_abc_merfish_638850/` | Reproduce specific paper panels only |
+
+**Status (2026-12-03):** the "keep" set is exported to `local_data/res/02_export_core/` by `scripts/02_export_core.py` (see `report/02_export_core.md`). The original download (`scripts.zip` + `extracted/`) was then deleted; re-download from Synapse to rerun scripts 00 and 02.
 
 ## Practical takeaways
 

@@ -7,6 +7,7 @@ dependencies:
   - pandas
   - scipy
   - h5py
+  - anndata
   - matplotlib
   - jupyterlab
   - pip

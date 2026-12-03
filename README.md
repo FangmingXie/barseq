@@ -22,7 +22,7 @@ synapse -p <TOKEN> get -r syn77214049 --downloadLocation local_data/raw/majeed20
 unzip -q local_data/raw/majeed2026_barseq2/scripts.zip -d local_data/raw/majeed2026_barseq2/extracted
 ```
 
-The `.mat` files (v5 and v7.3, including MATLAB `string`/`table` objects) are read with `mat-io` via `barseq.io.load_var`.
+The `.mat` files (v5 and v7.3, including MATLAB `string`/`table` objects) are read with `mat-io` via `barseq.io.load_var`. `scripts/02_export_core.py` then writes the analysis-ready files (`cohort.h5ad`, `cells.h5ad`, …) to `local_data/res/02_export_core/`; after that the download can be deleted. Downstream analyses read only the core export.
 
 ## Layout
 

@@ -1,6 +1,8 @@
 """Readers for the Majeed et al. 2026 MATLAB package (one variable per .mat file)."""
 from pathlib import Path
 
+import numpy as np
+
 from matio import load_from_mat
 
 
@@ -19,3 +21,13 @@ def struct_to_dict(s) -> dict:
     if s.shape != (1, 1):
         raise ValueError(f"Expected a 1x1 struct, got shape {s.shape}")
     return {k: s[k][0, 0] for k in s.dtype.names}
+
+
+def to_str(x) -> np.ndarray:
+    """Flatten decoded MATLAB strings / cellstr (elements may be nested 1-element arrays; empty -> "")."""
+    out = []
+    for v in np.asarray(x, dtype=object).ravel():
+        while isinstance(v, np.ndarray):
+            v = v.ravel()[0] if v.size else ""
+        out.append(str(v))
+    return np.array(out, dtype=object)

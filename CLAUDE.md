@@ -12,7 +12,7 @@ barseq/
 ├── pyproject.toml
 ├── env/                   # package-list snapshots taken before installing anything
 ├── local_data/            # data and outputs (gitignored)
-│   ├── raw/                  # downloaded inputs (e.g. majeed2026_barseq2 from Synapse)
+│   ├── raw/                  # downloaded inputs (deleted after export; re-download to rerun 00/02)
 │   ├── res/                  # results (computed data - csv, parquet, etc)
 │   └── fig/                  # visualization (png, html, etc)
 ├── note/                  # reference notes (e.g. dataset data dictionaries)
@@ -28,7 +28,10 @@ barseq/
 ```
 
 ## Data
-- Dataset: processed axonal BARseq2 (Majeed et al. 2026), Synapse `syn77214049`, downloaded to `local_data/raw/majeed2026_barseq2/` (`scripts.zip`, unzipped to `extracted/`; data in `extracted/data/`). Read `.mat` files with `barseq.io.load_var`.
+- Dataset: processed axonal BARseq2 (Majeed et al. 2026), Synapse `syn77214049`.
+- **Use the core export** in `local_data/res/02_export_core/` (`barseq.paths.CORE_DIR`): `cohort.h5ad`, `cohort_rolonies.csv.gz`, `cells.h5ad`, `pseudotime_it.csv.gz`, `ref/`. Written by `scripts/02_export_core.py`, documented in `report/02_export_core.md`; the paper cohort is `cohort.obs.nm1_qc_pass` (1,448).
+- The original download (MATLAB package) was deleted after export. To rerun scripts 00/02, re-download and unzip to `local_data/raw/majeed2026_barseq2/extracted/`; read `.mat` files with `barseq.io.load_var`.
+- Data dictionary: `note/majeed2026_data_tables.md`.
 - Never commit data, model weights or secrets. `local_data/` is gitignored.
 - Code finds data through `src/barseq/paths.py`, which resolves `<repo>/local_data`.
 

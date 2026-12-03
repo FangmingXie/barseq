@@ -6,6 +6,7 @@ Inventories data/, then summarizes the three core objects:
   conn    - conn_dedup.mat (sparse cell x rolony linkage)
 plus per-rolony fields (cc_bc_combined_canon/) and the pseudotime table.
 
+Needs the unzipped Synapse package (deleted after scripts/02_export_core.py; re-download to rerun).
 Run: conda run --no-capture-output -n barseq python -u scripts/00_explore_dataset.py
 """
 import numpy as np
