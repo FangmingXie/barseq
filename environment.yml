@@ -8,6 +8,7 @@ dependencies:
   - scipy
   - h5py
   - anndata
+  - statsmodels
   - matplotlib
   - jupyterlab
   - pip
