@@ -16,7 +16,7 @@ import pandas as pd
 from matplotlib.lines import Line2D
 
 from barseq.paths import CORE_DIR, RES_DIR, FIG_DIR
-from barseq.projection import TARGETS, TARGET_GROUP, GROUP_COLORS, target_matrix, rolony_group
+from barseq.projection import TARGETS, TARGET_GROUP, GROUP_COLORS, target_matrix, rolony_group, projection_class
 from barseq.plotting import draw_outline, setup_view, view_xy, draw_flatmap, flatmap_area_names, draw_flatmap_names
 
 # ---- paths ----
@@ -32,12 +32,6 @@ N_OTHER = 5  # named non-target areas shown in the bar panel
 VIEW_NAMES = ["dorsal", "sagittal", "coronal"]
 TYPE_COLORS = dict(zip(TYPES, ["#e6ab02", "#66a61e", "#1b9e77", "#7570b3", "#d95f02", "#e7298a"]))
 FLAT_CLIP = 1360  # flatmap image size; rolonies beyond it (other hemisphere) are not drawn
-
-
-def projection_class(obs):
-    """Authors' projection-class flags -> one label: IT only / ET / CT / none."""
-    return np.select([obs.proj_has_itproj & ~obs.proj_has_etproj & ~obs.proj_has_ctproj,
-                      obs.proj_has_etproj, obs.proj_has_ctproj], ["IT only", "ET", "CT"], "none/mixed")
 
 
 def select_examples(obs):

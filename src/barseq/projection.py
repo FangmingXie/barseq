@@ -60,3 +60,45 @@ def rolony_group(rol: pd.DataFrame) -> pd.Series:
     grp[grp.isna() & rol["is_nonvisp"]] = "Other non-VISp"
     grp[grp.isna()] = "VISp / unassigned"
     return grp
+
+
+MAIN_TYPES = ["L2_3_IT", "L4_5_IT", "L5_IT", "L6_IT", "L5_ET", "L6_CT"]
+EXPECTED_CLASS = {"L2_3_IT": "IT only", "L4_5_IT": "IT only", "L5_IT": "IT only", "L6_IT": "IT only",
+                  "L5_ET": "ET", "L6_CT": "CT"}
+
+
+def projection_class(obs: pd.DataFrame) -> np.ndarray:
+    """Authors' projection-class flags (proj_has_*proj) -> 'IT only' / 'ET' / 'CT' / 'none/mixed'."""
+    return np.select([obs.proj_has_itproj & ~obs.proj_has_etproj & ~obs.proj_has_ctproj,
+                      obs.proj_has_etproj, obs.proj_has_ctproj], ["IT only", "ET", "CT"], "none/mixed")
+
+
+def target_coverage(cells_obs: pd.DataFrame, max_gap_vox: float = 4.0) -> pd.DataFrame:
+    """Fraction of each target's (left-hemisphere) volume lying within `max_gap_vox` AP of an imaged section.
+
+    Imaged section AP = median ccf_ap of the cells in each (brain, slice). Returns targets x brains.
+    """
+    from barseq.plotting import annotation, structure_ids, MIDLINE_LR
+
+    o = cells_obs.loc[cells_obs.ccf_ap > 0, ["brain", "slice", "ccf_ap"]]
+    sec = o.groupby(["brain", "slice"], observed=True).ccf_ap.median().reset_index()
+    ann = annotation()[:, :, :MIDLINE_LR]
+    out = {}
+    for t, (_, names) in TARGETS.items():
+        ids = set().union(*(structure_ids(n) for n in names))
+        vox = np.isin(ann, list(ids)).sum(axis=(1, 2))  # voxels per AP plane
+        if vox.sum() == 0:
+            raise ValueError(f"Target {t} has no voxels in the annotation")
+        ap = np.arange(len(vox))
+        out[t] = {b: vox[np.abs(g.ccf_ap.values[None, :] - ap[:, None]).min(1) <= max_gap_vox].sum() / vox.sum()
+                  for b, g in sec.groupby("brain", observed=True)}
+    return pd.DataFrame(out).T
+
+
+def covered_brains(coverage: pd.DataFrame, min_cov: float) -> dict:
+    """target -> (brains with coverage >= min_cov, or the best-covered brain if none; partial flag)."""
+    res = {}
+    for t, row in coverage.iterrows():
+        ok = list(row.index[row >= min_cov])
+        res[t] = (ok, False) if ok else ([row.idxmax()], True)
+    return res
