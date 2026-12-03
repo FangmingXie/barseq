@@ -15,6 +15,7 @@ barseq/
 │   ├── raw/                  # downloaded inputs (e.g. majeed2026_barseq2 from Synapse)
 │   ├── res/                  # results (computed data - csv, parquet, etc)
 │   └── fig/                  # visualization (png, html, etc)
+├── note/                  # reference notes (e.g. dataset data dictionaries)
 ├── plan/                  # plans
 ├── report/                # implementation and results write-ups
 ├── notebooks/             # exploration
